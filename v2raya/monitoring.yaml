@@ -1,0 +1,5 @@
+releases:
+  id: 326097
+  rss: https://github.com/v2rayA/v2rayA/releases.atom
+security:
+  cpe: ~

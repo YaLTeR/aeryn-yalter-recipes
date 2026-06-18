@@ -1,0 +1,20 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"xray-core": {
+			"files": [
+				"/usr/bin/xray",
+				"/usr/share/xray/geoip.dat",
+				"/usr/share/xray/geosite.dat"
+			],
+			"name": "xray-core",
+			"provides": [
+				"binary(xray)"
+			]
+		}
+	},
+	"source-name": "xray-core",
+	"source-release": "1",
+	"source-version": "26.3.27"
+}

@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 AerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : xray-core
+version     : "26.3.27"
+release     : 1
+homepage    : https://github.com/XTLS/Xray-core
+upstreams   :
+    - https://github.com/XTLS/Xray-core/releases/download/v26.3.27/Xray-linux-64.zip :
+        hash: 23cd9af937744d97776ee35ecad4972cf4b2109d1e0fe6be9930467608f7c8ae
+        stripdirs: 0
+summary     : Xray core
+description : |
+   Xray, Penetrates Everything. Also the best v2ray-core. Where the magic happens. An open platform for various uses.
+license     : 
+    - MPL-2.0
+    - MPL-2.0-no-copyleft-exception
+debug       : false
+strip       : false
+install     : |
+    %install_bin ./xray
+    %install_file ./geoip.dat -t %(installroot)%(datadir)/xray/
+    %install_file ./geosite.dat -t %(installroot)%(datadir)/xray/

@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 AerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : v2raya
+version     : "2.2.7.5"
+release     : 1
+homepage    : https://github.com/v2rayA/v2rayA
+upstreams   :
+    - https://github.com/v2rayA/v2rayA/releases/download/v2.2.7.5/v2raya_linux_x64_2.2.7.5 :
+        hash: 33bc1f4eee0f21b06a8e1393b306683b621233c3123f2ba9d7f4050ce7d55d33
+        rename: v2raya
+        unpack: false
+summary     : v2rayA
+description : |
+     A web GUI client of Project V which supports VMess, VLESS, SS, SSR, Trojan, Tuic and Juicity protocols. 🚀
+license     : AGPL-3.0
+rundeps     :
+    - xray-core
+    - iptables
+strip       : false
+debug       : false
+install     : |
+    %install_bin %(sourcedir)/v2raya
+    %install_file %(pkgdir)/v2raya.service -t %(installroot)%(libdir)/systemd/system/

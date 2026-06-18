@@ -1,0 +1,5 @@
+releases:
+  id: 231005
+  rss: https://github.com/XTLS/Xray-core/releases.atom
+security:
+  cpe: ~

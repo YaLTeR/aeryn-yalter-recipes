@@ -1,0 +1,23 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"v2raya": {
+			"depends": [
+				"iptables",
+				"xray-core"
+			],
+			"files": [
+				"/usr/bin/v2raya",
+				"/usr/lib/systemd/system/v2raya.service"
+			],
+			"name": "v2raya",
+			"provides": [
+				"binary(v2raya)"
+			]
+		}
+	},
+	"source-name": "v2raya",
+	"source-release": "1",
+	"source-version": "2.2.7.5"
+}
