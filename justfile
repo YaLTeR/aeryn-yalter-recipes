@@ -27,6 +27,22 @@ _bump target:
     cd {{ invocation_directory() }}; {{boulder}} recipe bump
 bump: (_bump build_file)
 
+# Update niri-git to the latest commit
+bump-niri:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd "{{ justfile_directory() }}"
+    stone=niri-git/stone.yaml
+    latest=$(git ls-remote https://github.com/niri-wm/niri.git HEAD | cut -f1)
+    current=$(sed -nE 's#.*niri\.git *: *([0-9a-f]{40}).*#\1#p' "$stone")
+    [[ "$current" == "$latest" ]] && {
+        echo "Already at $latest; skipping build"
+        exit 1
+    }
+    sed -Ei "s#(niri\.git *: *)[0-9a-f]{40}#\1$latest#" "$stone"
+    # It's easier to keep release at 1 for now.
+    # {{boulder}} recipe bump --recipe "$stone" --yes
+
 # check existing monitoring.yaml files in the tree for missing mandatory fields
 check-monitoring-fields:
     #!/usr/bin/env bash
