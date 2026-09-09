@@ -15,6 +15,7 @@
 				"/usr/share/glib-2.0/schemas/10_org.gnome.desktop.wm.preferences.gschema.override",
 				"/usr/share/glib-2.0/schemas/10_org.gnome.login-screen.gschema.override",
 				"/usr/share/glib-2.0/schemas/10_org.gnome.nautilus.preferences.gschema.override",
+				"/usr/share/glib-2.0/schemas/10_org.gnome.settings-daemon.plugins.power.gschema.override",
 				"/usr/share/glib-2.0/schemas/10_org.gnome.shell.gschema.override",
 				"/usr/share/glib-2.0/schemas/10_org.gtk.Settings.FileCooser.gschema.override",
 				"/usr/share/glib-2.0/schemas/10_org.gtk.gtk4.Settings.FileCooser.gschema.override"
