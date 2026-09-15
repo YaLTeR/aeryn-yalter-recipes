@@ -8,7 +8,7 @@ summary     : Niri Desktop Compositor
 license     : GPL-3.0
 homepage    : https://github.com/YaLTeR/niri
 upstreams   :
-    - git|https://github.com/niri-wm/niri.git : de3b9b4663d8ffb9331ff4d14547ddc2aded5076
+    - git|https://github.com/niri-wm/niri.git : 2f87f3846bf9e6e7e02db398bee1b42dc24b106f
 description : |
     A scrollable-tiling Wayland compositor
 builddeps   :
@@ -32,6 +32,8 @@ rundeps    :
     - xdg-desktop-portal-gtk
 networking  : true
 setup       : |
+    %patch %(pkgdir)/stateless.patch
+
     %cargo_fetch
 build       : |
     RUST_BACKTRACE=1 nice %cargo_build
