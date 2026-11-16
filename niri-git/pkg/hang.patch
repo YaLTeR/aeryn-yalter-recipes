@@ -1,0 +1,35 @@
+Commit ID: 43dee053f452081bb76811bf129e9ad67324b40b
+Change ID: runrkonmkxuzxqmnkvqwxykxlznlnouy
+Author   : Ivan Molodetskikh <yalterz@gmail.com> (2026-09-17 08:08:22)
+Committer: Ivan Molodetskikh <yalterz@gmail.com> (2026-09-17 11:10:16)
+
+    private: Workaround amdgpu hang
+
+diff --git a/src/niri.rs b/src/niri.rs
+index 7d07dbc18e..1b7a0c7564 100644
+--- a/src/niri.rs
++++ b/src/niri.rs
+@@ -3821,12 +3821,17 @@
+     pub fn redraw_queued_outputs(&mut self, backend: &mut Backend) {
+         let _span = tracy_client::span!("Niri::redraw_queued_outputs");
+ 
+-        while let Some((output, _)) = self.output_state.iter().find(|(_, state)| {
+-            matches!(
+-                state.redraw_state,
+-                RedrawState::Queued | RedrawState::WaitingForEstimatedVBlankAndQueued(_)
+-            )
+-        }) {
++        while let Some((output, _)) = self
++            .output_state
++            .iter()
++            .filter(|(_, state)| {
++                matches!(
++                    state.redraw_state,
++                    RedrawState::Queued | RedrawState::WaitingForEstimatedVBlankAndQueued(_)
++                )
++            })
++            .min_by_key(|(output, _)| output.description().starts_with("Acer "))
++        {
+             trace!("redrawing output");
+             let output = output.clone();
+             self.redraw(backend, &output);
